@@ -10,22 +10,20 @@ jobs:
   Python-CI-with-SonarQube:
     runs-on: ubuntu-latest
     steps:
-      - name: Set up Python Version
+      - name: Set up Python Version  # Setup Environment
         uses: actions/setup-python@v7
         with:
           python-version: ${{ env.python-version }}
-      - name: Checkout Code
+      - name: Checkout Code # Get the code for further actions
         uses: actions/checkout@v7
-      - name: Install dependencies
+      - name: Install dependencies # Setup all required dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
-      - name: Checkout Code
-        uses: actions/checkout@v7
-      - name: Run tests
+      - name: Run tests # Executing test cases
         run: |
           python -m pytest
-      - name: SonarQube Scan
+      - name: SonarQube Scan # Integration of SonarQube
         uses: sonarsource/sonarcloud-github-action@master
         with:
           args: >
