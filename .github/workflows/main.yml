@@ -1,48 +1,32 @@
-name: variables demo in workflow
-on: 
-    push:
-        branches:
-        - master
-# environment variable -> global variable,
-# can be used by all jobs and steps in the workflow
-env:
-    PYTHON_VERSION: 3.9
-# refer the variable in the steps - ${{ env.VARIABLE_NAME }}
+# workflow for Demo on GithubActions on Python Project with integration with SonarQube
+name: Python CI with SonarQube  
+on: push
+env: 
+  SONAR_TOKEN: ${{ secrets.sonar_token }}
+  SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+  python-version: 3.12
+
 jobs:
-    buildpythoncode-global:
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout code
-              uses: actions/checkout@v6
-            - name: Set up Python ${{ env.PYTHON_VERSION }}
-              uses: actions/setup-python@v6
-              with:
-                python-version: ${{ env.PYTHON_VERSION }}
-            - name: Print Python version
-              run: python --version
-    buildcode-python-job:
-        env:
-            PYTHON_VERSION_JOB: 3.11
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout code
-              uses: actions/checkout@v6
-            - name: Set up Python ${{ env.PYTHON_VERSION_JOB}}
-              uses: actions/setup-python@v6
-              with:
-                python-version: ${{ env.PYTHON_VERSION_JOB}}
-            - name: Print Python version
-              run: python --version
-    build-code-python-step:
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout code
-              uses: actions/checkout@v6
-            - name: Set up Python ${{ env.PYTHON_VERSION_STEP}}
-              env:
-                PYTHON_VERSION_STEP: 3.12
-              uses: actions/setup-python@v6
-              with:
-                python-version: ${{ env.PYTHON_VERSION_STEP}}
-            - name: Print Python version
-              run: python --version
+  Python-CI-with-SonarQube:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Python Version
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.python-version }}
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Checkout Code
+        uses: actions/checkout@v7
+      - name: Run tests
+        run: |
+          pytest
+      - name: SonarQube Scan
+        uses: sonarsource/sonarcloud-github-action@master
+        with:
+          args: >
+            -Dsonar.login=${{ env.SONAR_TOKEN }}
+            -Dsonar.host.url=${{ env.SONAR_HOST_URL }}
+  
