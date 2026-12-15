@@ -2,7 +2,7 @@
 name: Python CI with SonarQube  
 on: push
 env: 
-  SONAR_TOKEN: ${{ secrets.sonar_token }}
+  SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
   SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
   python-version: 3.12
 # Perform the tasks
