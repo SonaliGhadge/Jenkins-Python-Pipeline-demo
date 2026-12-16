@@ -1,6 +1,6 @@
 # workflow for Demo on GithubActions on Python Project with integration with SonarQube
 name: Python CI with SonarQube  
-on: push
+on: workflow_dispatch
 env: 
   SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
   SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
